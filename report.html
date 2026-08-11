@@ -1,0 +1,214 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Mini Expression Compiler - Report</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1020;color:#e2e8f0;font-family:'Segoe UI',sans-serif;font-size:13px}
+.top{background:linear-gradient(135deg,#141a33,#1a2246);padding:13px 20px;
+border-bottom:1px solid #26304f;display:flex;align-items:center;gap:13px}
+.mk{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#22d3ee,#6366f1);
+display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b1020}
+h1{font-size:15px}.sub{font-size:11px;color:#7c89a8;margin-top:2px}
+.res{margin-left:auto;padding:8px 16px;border-radius:8px;font-weight:700;font-size:12px}
+.res.good{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#4ade80}
+.res.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#f87171}
+.res small{font-weight:400;opacity:.75}
+.srcbar{padding:18px 20px 20px;background:#0e1428;border-bottom:1px solid #1d2745;
+display:flex;align-items:flex-start;gap:18px}
+.srcbar .lbl{font-size:10px;font-weight:700;letter-spacing:1px;color:#5b688c;padding-top:7px}
+.srcbar pre{background:#111830;border:1px solid #232d4d;border-radius:8px;
+padding:12px 16px;line-height:1.85;font-size:13px;flex:1}
+.board{display:flex;align-items:stretch;padding:15px 20px 22px;overflow-x:auto}
+.col{flex:1;min-width:216px;background:#111830;border:1px solid #232d4d;
+border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.head{padding:8px 11px;font-size:10.5px;font-weight:700;letter-spacing:.6px;
+text-transform:uppercase;display:flex;align-items:center;gap:7px;border-bottom:1px solid #1d2745}
+.head b{width:19px;height:19px;border-radius:5px;display:flex;align-items:center;
+justify-content:center;font-size:10.5px;color:#0b1020;flex-shrink:0}
+.tick{margin-left:auto;font-size:12px}.tick.good{color:#4ade80}.tick.bad{color:#f87171}
+.body{padding:10px 12px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.7;
+color:#cbd5e8;height:450px;overflow:auto;white-space:pre}
+.foot{padding:7px 11px;border-top:1px solid #1d2745;font-size:11px;color:#93a1bd;
+background:#0e1428;display:flex;justify-content:space-between;gap:6px}
+.foot b{color:#e2e8f0}.ok{color:#4ade80}.bad2{color:#f87171}
+.arrow{display:flex;align-items:center;justify-content:center;width:20px;
+color:#22c55e;font-size:17px;flex-shrink:0}
+.p1{background:rgba(96,165,250,.10);color:#60a5fa}.p1 b{background:#60a5fa}
+.p2{background:rgba(192,132,252,.10);color:#c084fc}.p2 b{background:#c084fc}
+.p3{background:rgba(251,191,36,.10);color:#fbbf24}.p3 b{background:#fbbf24}
+.p4{background:rgba(244,114,182,.10);color:#f472b6}.p4 b{background:#f472b6}
+.p5{background:rgba(34,211,238,.10);color:#22d3ee}.p5 b{background:#22d3ee}
+.p6{background:rgba(74,222,128,.10);color:#4ade80}.p6 b{background:#4ade80}
+.p7{background:rgba(251,146,60,.10);color:#fb923c}.p7 b{background:#fb923c}
+pre{font-family:Consolas,monospace;font-size:12px;color:#c7d2e8}
+i{font-style:normal}.n{color:#fb923c}.k{color:#c084fc}.t{color:#22d3ee}
+.errbox{margin:0 20px 24px;background:#1a1220;border:1px solid #6b2340;
+border-radius:10px;overflow:hidden}
+.errbox .eh{padding:10px 15px;background:rgba(239,68,68,.12);color:#f87171;
+font-weight:700;font-size:11.5px;letter-spacing:.7px}
+.errbox .eb{padding:12px 15px;font-family:Consolas,monospace;font-size:12px;
+white-space:pre;color:#e8b7b7}
+.dim{color:#93a1bd}
+@media print{body{background:#fff;color:#111}.body{height:auto}}
+</style></head><body>
+<div class=top><div class=mk>C</div><div><h1>Mini Expression Compiler</h1><div class=sub>Compiler Design Lab Project &middot; 7 Phases side by side</div></div><div class='res bad'>&#10007; COMPILATION FAILED <small>8 error(s)</small></div></div>
+<div class=srcbar><span class=lbl>SOURCE</span><pre>total = price @ 2;
+result = (a + b * 2;
+value = 10 / 0;
+sum = later + 1;
+later = 5;
+bad = ;
+</pre></div>
+<div class=board>
+<div class=col><div class='head p1'><b>1</b>Lexical<span class='tick bad'>&#10007;</span></div><div class=body>LINE   TYPE          TOKEN
+-----------------------------------------------------------
+<i class=n>1</i>      IDENTIFIER    total
+<i class=n>1</i>      OPERATOR      =
+<i class=n>1</i>      IDENTIFIER    price
+<i class=n>1</i>      NUMBER        <i class=n>2</i>
+<i class=n>1</i>      SEPARATOR     ;
+<i class=n>2</i>      IDENTIFIER    result
+<i class=n>2</i>      OPERATOR      =
+<i class=n>2</i>      SEPARATOR     (
+<i class=n>2</i>      IDENTIFIER    a
+<i class=n>2</i>      OPERATOR      +
+<i class=n>2</i>      IDENTIFIER    b
+<i class=n>2</i>      OPERATOR      *
+<i class=n>2</i>      NUMBER        <i class=n>2</i>
+<i class=n>2</i>      SEPARATOR     ;
+<i class=n>3</i>      IDENTIFIER    value
+<i class=n>3</i>      OPERATOR      =
+<i class=n>3</i>      NUMBER        <i class=n>10</i>
+<i class=n>3</i>      OPERATOR      /
+<i class=n>3</i>      NUMBER        <i class=n>0</i>
+<i class=n>3</i>      SEPARATOR     ;
+<i class=n>4</i>      IDENTIFIER    sum
+<i class=n>4</i>      OPERATOR      =
+<i class=n>4</i>      IDENTIFIER    later
+<i class=n>4</i>      OPERATOR      +
+<i class=n>4</i>      NUMBER        <i class=n>1</i>
+<i class=n>4</i>      SEPARATOR     ;
+<i class=n>5</i>      IDENTIFIER    later
+<i class=n>5</i>      OPERATOR      =
+<i class=n>5</i>      NUMBER        <i class=n>5</i>
+<i class=n>5</i>      SEPARATOR     ;
+<i class=n>6</i>      IDENTIFIER    bad
+<i class=n>6</i>      OPERATOR      =
+<i class=n>6</i>      SEPARATOR     ;
+<i class=n>7</i>      EOF           end of file
+-----------------------------------------------------------
+Total tokens: <i class=n>34</i>
+Lexical Analysis found <i class=n>1</i> error(s)
+
+</div><div class=foot><span>tokens <b>34</b></span><span class='bad2'>1 errors</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p2'><b>2</b>Syntax<span class='tick bad'>&#10007;</span></div><div class=body>Syntax Analysis found <i class=n>5</i> error(s) - see the error list below
+
+
+<i class=dim>grammar rules used:
+
+statement
+  -&gt; ID = expr ;
+
+expr
+  -&gt; additive
+
+additive
+  -&gt; term
+     { (+|-) term }
+
+term
+  -&gt; unary
+     { (*|/|%) unary }
+
+unary
+  -&gt; - unary
+  -&gt; primary
+
+primary
+  -&gt; NUMBER
+  -&gt; IDENTIFIER
+  -&gt; ( expr )</i>
+</div><div class=foot><span>checked</span><span class='bad2'>failed</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p3'><b>3</b>Parse Tree<span class='tick bad'>&#10007;</span></div><div class=body>PROGRAM
++-- ASSIGNMENT
+|   +-- total
+|   \-- price
++-- <i class=k>ERROR</i>
++-- ASSIGNMENT
+|   +-- result
+|   \-- +
+|       +-- a
+|       \-- *
+|           +-- b
+|           \-- <i class=n>2</i>
++-- ASSIGNMENT
+|   +-- value
+|   \-- /
+|       +-- <i class=n>10</i>
+|       \-- <i class=n>0</i>
++-- ASSIGNMENT
+|   +-- sum
+|   \-- +
+|       +-- later
+|       \-- <i class=n>1</i>
++-- ASSIGNMENT
+|   +-- later
+|   \-- <i class=n>5</i>
+\-- ASSIGNMENT
+    +-- bad
+    \-- ?
+
+Nodes in the tree: <i class=n>28</i>
+
+
+<i class=dim>* and / sit deeper in
+the tree, so they are
+worked out first</i>
+</div><div class=foot><span>nodes <b>28</b></span><span class='bad2'>built</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p4'><b>4</b>Semantic<span class='tick bad'>&#10007;</span></div><div class=body>NAME             KIND         LINE     TIMES USED
+-----------------------------------------------------------
+price            input        <i class=n>1</i>        <i class=n>1</i>
+total            computed     <i class=n>1</i>        <i class=n>0</i>
+a                input        <i class=n>2</i>        <i class=n>1</i>
+b                input        <i class=n>2</i>        <i class=n>1</i>
+result           computed     <i class=n>2</i>        <i class=n>0</i>
+value            computed     <i class=n>3</i>        <i class=n>0</i>
+later            computed     <i class=n>4</i>        <i class=n>1</i>
+sum              computed     <i class=n>4</i>        <i class=n>0</i>
+bad              computed     <i class=n>6</i>        <i class=n>0</i>
+-----------------------------------------------------------
+Variables found: <i class=n>9</i>
+("input" means the program never gives it a value, so it comes from outside)
+Semantic Analysis found <i class=n>2</i> error(s) - see the error list below
+
+Phases <i class=n>4</i>, <i class=n>5</i> and <i class=n>6</i> are skipped because errors were found.
+
+
+<i class=dim>checked:
+ - a variable used
+   before it gets
+   a value
+ - division by zero</i>
+</div><div class=foot><span>variables <b>9</b></span><span class='bad2'>2 errors</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p5'><b>5</b>3-Address<span class='tick bad'>&#10007;</span></div><div class=body><i class=dim>skipped
+
+errors were found in
+the earlier phases,
+so no code is built</i>
+</div><div class=foot><span>&mdash;</span><span class='bad2'>skipped</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p6'><b>6</b>Optimize<span class='tick bad'>&#10007;</span></div><div class=body><i class=dim>skipped</i>
+</div><div class=foot><span>&mdash;</span><span class='bad2'>skipped</span></div></div><div class=arrow>&#8250;</div><div class=col><div class='head p7'><b>7</b>Target<span class='tick bad'>&#10007;</span></div><div class=body><i class=dim>skipped</i>
+</div><div class=foot><span>&mdash;</span><span class='bad2'>skipped</span></div></div>
+</div>
+<div class=errbox><div class=eh>ERROR LIST &nbsp;&mdash;&nbsp; 8 found</div><div class=eb><i class=n>1</i>) LEXICAL <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>1</i>: Invalid character '@' in the program.
+<i class=n>2</i>) SYNTAX <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>1</i>: Expected ';' at the end of the line but found '<i class=n>2</i>'.
+<i class=n>3</i>) SYNTAX <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>1</i>: A line must start with a variable name, but '<i class=n>2</i>' was found.
+<i class=n>4</i>) SYNTAX <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>2</i>: Expected ')' to close the bracket but found ';'.
+<i class=n>5</i>) SYNTAX <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>6</i>: Expected a number, a variable or '(' but found ';'.
+<i class=n>6</i>) SYNTAX <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>7</i>: Expected ';' at the end of the line but found 'end of file'.
+<i class=n>7</i>) SEMANTIC <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>3</i>: Division by zero is not allowed.
+<i class=n>8</i>) SEMANTIC <i class=k>ERROR</i>
+   <i class=k>Line</i> <i class=n>4</i>: Variable 'later' is used here but only gets a value on line <i class=n>5</i>.
+
+</div></div>
+</body></html>
